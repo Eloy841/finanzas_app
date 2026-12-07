@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+
 import 'home.dart';
 import 'store.dart';
 
@@ -11,17 +12,21 @@ Future<void> main() async {
     final settings = await Hive.openBox<dynamic>('settings_v1');
     runApp(FinanceApp(store: FinanceStore(movements, settings)));
   } catch (_) {
-    runApp(const MaterialApp(
-      home: Scaffold(
-        body: Center(
-          child: Padding(
-            padding: EdgeInsets.all(24),
-            child: Text('No se pudieron abrir los datos locales. '
-                'Cierra y vuelve a abrir la aplicación.'),
+    runApp(
+      const MaterialApp(
+        home: Scaffold(
+          body: Center(
+            child: Padding(
+              padding: EdgeInsets.all(24),
+              child: Text(
+                'No se pudieron abrir los datos locales. '
+                'Cierra y vuelve a abrir la aplicación.',
+              ),
+            ),
           ),
         ),
       ),
-    ));
+    );
   }
 }
 
@@ -31,12 +36,12 @@ class FinanceApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-        title: 'Mis finanzas',
-        debugShowCheckedModeBanner: false,
-        theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
-          useMaterial3: true,
-        ),
-        home: HomePage(store: store),
-      );
+    title: 'Mis finanzas',
+    debugShowCheckedModeBanner: false,
+    theme: ThemeData(
+      colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
+      useMaterial3: true,
+    ),
+    home: HomePage(store: store),
+  );
 }
